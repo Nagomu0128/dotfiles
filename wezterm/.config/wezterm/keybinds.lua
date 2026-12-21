@@ -48,6 +48,17 @@ M.keys = {
     { key = '0', mods = 'SUPER', action = act.ResetFontSize },
 
     ------------------------------------------------------------------
+    -- バックスラッシュ入力
+    -- wezterm.lua で send_composed_key_when_*_alt_is_pressed = false に
+    -- しているため、macOS 側の Option+¥ -> \\ という合成が働かない。
+    -- さらに IME がひらがなモードだと合成結果が全角 ＼ になるため、
+    -- WezTerm 側で半角 \\ を直接送るようにバインドする。
+    -- WezTerm の PhysKeyCode に JIS ¥ キーの名前は無いため、macOS の
+    -- 仮想キーコード (kVK_JIS_Yen = 0x5D = 93) を raw: で直接指定する。
+    { key = 'raw:93', mods = 'ALT', action = act.SendString('\\') },
+    { key = '¥', mods = 'ALT', action = act.SendString('\\') },
+
+    ------------------------------------------------------------------
     -- コピー / ペースト / 検索 / 画面クリア
     ------------------------------------------------------------------
     { key = 'c', mods = 'SUPER', action = act.CopyTo 'Clipboard' },
