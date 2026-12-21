@@ -28,6 +28,13 @@ return {
       tf = { 'terraform_fmt' },
       hcl = { 'terraform_fmt' },
       sh = { 'shfmt' },
+      sql = { 'sql_formatter' },
+    },
+    formatters = {
+      -- sql-formatter は方言指定が必須級。PostgreSQL に固定する
+      sql_formatter = {
+        prepend_args = { '--language', 'postgresql' },
+      },
     },
     format_on_save = {
       timeout_ms = 2000,

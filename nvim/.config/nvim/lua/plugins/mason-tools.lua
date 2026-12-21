@@ -7,6 +7,7 @@ return {
       'stylua',
       'prettier',
       'shfmt',
+      'sql-formatter',
     },
   },
 }

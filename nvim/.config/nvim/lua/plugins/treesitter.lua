@@ -11,6 +11,7 @@ return {
       'go', 'gomod', 'gowork', 'gosum',
       'terraform', 'hcl',
       'json', 'yaml', 'toml',
+      'sql',
       'markdown', 'markdown_inline',
       'bash', 'dockerfile', 'gitignore',
     }
