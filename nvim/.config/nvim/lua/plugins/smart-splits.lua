@@ -4,6 +4,8 @@
 -- https://github.com/mrjones2014/smart-splits.nvim
 return {
   'mrjones2014/smart-splits.nvim',
+  -- v3 で WezTerm 連携が別プラグインに分離され、WezTerm 側の設定と噛み合わなくなるため v2 系に固定
+  tag = 'v2.1.1-final',
   lazy = false, -- WezTerm 連携を使うため遅延ロードしない
   opts = {
     multiplexer_integration = 'wezterm',
