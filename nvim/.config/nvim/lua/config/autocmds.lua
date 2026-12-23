@@ -27,3 +27,21 @@ autocmd('BufWritePre', {
   pattern = '*',
   command = [[%s/\s\+$//e]],
 })
+
+-- 編集したら自動保存 (挿入モードを抜けた / ノーマルモードで変更した / 別バッファ・別アプリへ移った時)
+-- noautocmd で書き込むので、自動保存ではフォーマット (conform) や末尾空白削除は走らない。
+-- 整形したいときは従来どおり :w (<leader>w) で保存する。
+autocmd({ 'InsertLeave', 'TextChanged', 'BufLeave', 'FocusLost' }, {
+  group = augroup('auto-save', { clear = true }),
+  callback = function(ev)
+    local buf = ev.buf
+    if not vim.api.nvim_buf_is_valid(buf) then return end
+    local bo = vim.bo[buf]
+    if bo.buftype ~= '' or not bo.modifiable or bo.readonly or not bo.modified then return end
+    local name = vim.api.nvim_buf_get_name(buf)
+    if name == '' or vim.fn.filereadable(name) == 0 then return end
+    vim.api.nvim_buf_call(buf, function()
+      vim.cmd('silent! noautocmd update')
+    end)
+  end,
+})
