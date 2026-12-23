@@ -39,6 +39,9 @@ M.keys = {
     { key = 'd', mods = 'SUPER|SHIFT', action = act.SplitPane { direction = 'Down' } },
     { key = 'Enter', mods = 'SUPER|SHIFT', action = act.TogglePaneZoomState },
     { key = 'w', mods = 'SUPER|SHIFT', action = act.CloseCurrentPane { confirm = true } },
+    -- ペイン入れ替え: 表示された文字で相手を選ぶ / 時計回りにローテート (2 ペインなら左右入れ替え)
+    { key = 's', mods = 'SUPER|SHIFT', action = act.PaneSelect { mode = 'SwapWithActive' } },
+    { key = 'o', mods = 'SUPER|SHIFT', action = act.RotatePanes 'Clockwise' },
 
     ------------------------------------------------------------------
     -- フォントサイズ
